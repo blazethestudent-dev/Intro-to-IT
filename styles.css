@@ -36,22 +36,50 @@ dt { font-size: 20px; font-weight: bold; margin-top: 20px; }
 dd { margin-left: 0; margin-bottom: 20px; }
 footer { background-color: #e1e8f2; border-top: 1px solid #bccbde; padding: 20px; text-align: center; font-size: 14px; }
 
-/* Milestone 2: shared responsive layout and accessible quiz controls. */
+/* Shared responsive rules: flexible layout and touch-friendly navigation. */
+* { box-sizing: border-box; }
+body { overflow-wrap: break-word; }
 .header-inner { max-width: 1000px; margin: auto; }
-nav a[aria-current="page"] { text-decoration-thickness: 3px; text-underline-offset: 6px; }
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #b35d14; outline-offset: 4px; }
-button, .button { display: inline-block; background: #244f7d; color: white; padding: 12px 20px; border: 0; border-radius: 5px; font: inherit; cursor: pointer; }
-button:hover { background: #102a4c; } button:disabled { opacity: .6; cursor: default; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+nav a { margin: 0; padding: 10px 4px; min-height: 44px; }
+nav a[aria-current="page"] { text-decoration-thickness: 3px; text-underline-offset: 5px; }
+nav a:hover, header a:hover { color: #cde5ff; }
+.cards, .hero-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+img { max-width: 100%; height: auto; }
+.table-wrap { max-width: 100%; overflow-x: auto; }
+table { min-width: 550px; }
+/* Quiz controls and keyboard focus. */
 [hidden] { display: none !important; }
+button, .button { display: inline-block; background: #244f7d; color: white; padding: 12px 20px; border: 0; border-radius: 5px; font: inherit; cursor: pointer; min-height: 44px; }
+button:hover,.button:hover { background: #102a4c; color: white; }
+button:disabled { opacity: .6; cursor: default; }
+a:focus-visible,button:focus-visible,input:focus-visible { outline: 3px solid #b35d14; outline-offset: 3px; }
 #timer { font-weight: bold; font-size: 20px; }
-#questions { border: 0; padding: 0; }
+fieldset { min-width: 0; }
+#questions { border: 0; padding: 0; margin: 0; }
 .question { background: white; border: 1px solid #bccbde; margin: 24px 0; padding: 20px; border-radius: 6px; }
-legend { font-weight: bold; padding: 0 6px; }
-.choice { display: block; padding: 8px; cursor: pointer; }
-input[type="text"] { display: block; box-sizing: border-box; max-width: 100%; padding: 10px; font: inherit; border: 1px solid #64748b; }
-input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; accent-color: #244f7d; }
-.correct { border-left: 5px solid #217045; background: #edf8f0; padding: 15px; color: #18502f; }
-.incorrect { border-left: 5px solid #ac3030; background: #fff1f1; padding: 15px; color: #842222; }
+legend { font-weight: bold; padding: 0 6px; max-width: 100%; }
+.choice { display: flex; align-items: center; gap: 8px; padding: 10px 4px; min-height: 44px; cursor: pointer; }
+input[type="text"] { display: block; width: 100%; max-width: 360px; padding: 12px; font: inherit; border: 1px solid #64748b; }
+input[type="radio"],input[type="checkbox"] { width: 18px; height: 18px; flex-shrink: 0; accent-color: #244f7d; }
+.correct { border-left: 5px solid #217045; background: #edf8f0; }
+.incorrect { border-left: 5px solid #ac3030; background: #fff1f1; }
 #results article { margin: 16px 0; }
-.table-wrap { overflow-x: auto; }
-@media (max-width: 650px) { .cards, .hero-grid { grid-template-columns: 1fr; } #main { padding: 18px; } h1 { font-size: 30px; } nav a { margin-right: 12px; } }
+/* Tablet: stack the homepage and reduce spacing. */
+@media (max-width: 900px) {
+  #main { padding: 22px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  nav { gap: 4px 10px; }
+  h1 { font-size: 32px; }
+}
+/* Phone: single-column cards, two-column menu, full-width controls. */
+@media (max-width: 600px) {
+  header, #main, footer { padding: 16px; }
+  .cards { grid-template-columns: 1fr; }
+  nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  nav a { padding: 8px 4px; }
+  h1 { font-size: 28px; } h2 { font-size: 23px; }
+  article, figure, aside, .question { padding: 14px; }
+  button, input[type="text"] { width: 100%; max-width: none; }
+  th,td { padding: 8px; }
+}
